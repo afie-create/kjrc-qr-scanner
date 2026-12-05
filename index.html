@@ -154,7 +154,13 @@
 <script>
 
 const API_URL = "https://script.google.com/macros/s/AKfycbw7v9lZhH31WqIYh7sejXnY-WkMX0hHE_6hIypVsrv6DbfNNKQHKj5a0yvi791AfdNs/exec";
+const params = new URLSearchParams(window.location.search);
+const incomingSessionId = params.get("sessionId");
 
+if (incomingSessionId) {
+  document.getElementById("sessionId").value = incomingSessionId;
+  document.getElementById("sessionId").readOnly = true;
+}
 let authToken = "";
 let activeSessionId = "";
 let qrScanner = null;
